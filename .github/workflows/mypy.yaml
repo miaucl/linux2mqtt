@@ -4,17 +4,28 @@ permissions:
 
 on: [ push, pull_request ]
 
-env:
-  DEFAULT_PYTHON: "3.12"
-
 jobs:
-  mypy:
+  mypy-matrix:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.13", "3.14"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: ${{ env.DEFAULT_PYTHON }}
+          python-version: ${{ matrix.python-version }}
           check-latest: true
       - run: pip install -r requirements_dev.txt
-      - run: mypy linux2mqtt
+      - run: pip install .
+      - run: mypy --python-version ${{ matrix.python-version }} linux2mqtt
+      - run: linux2mqtt --help
+
+  # Single result for the required status check "mypy"
+  mypy:
+    needs: mypy-matrix
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.mypy-matrix.result }}" = "success"
