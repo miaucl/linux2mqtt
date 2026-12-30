@@ -1,7 +1,7 @@
 name: Auto Label
 
 on:
-  pull_request:
+  pull_request_target:
     # Only following types are handled by the action, but one can default to all as well
     types: [opened, reopened, synchronize]
 
