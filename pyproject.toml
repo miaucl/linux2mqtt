@@ -18,7 +18,7 @@ dependencies = [
   "paho-mqtt",
   "typing-extensions"
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.13"
 
 classifiers = [
   "Programming Language :: Python :: 3",
@@ -52,7 +52,7 @@ linux2mqtt = "linux2mqtt.linux2mqtt:main"
 
 [tool.ruff]
 
-target-version = "py314" # Python 3.14
+target-version = "py313" # Python 3.13
 
 [tool.ruff.lint]
 select = [
@@ -187,7 +187,7 @@ split-on-trailing-comma = false
 max-complexity = 25
 
 [tool.mypy]
-python_version = "3.14"
+python_version = "3.13"
 plugins = "pydantic.mypy"
 show_error_codes = true
 local_partial_types = true
