@@ -5,7 +5,7 @@ permissions:
 on: [ push, pull_request ]
 
 env:
-  DEFAULT_PYTHON: "3.12"
+  DEFAULT_PYTHON: "3.14"
 
 jobs:
   mypy:
