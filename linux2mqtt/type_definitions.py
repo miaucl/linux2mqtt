@@ -181,6 +181,8 @@ class LinuxEntry(TypedDict):
         When a binary sensor: The value of extracted state of the sensor to be considered 'off'
     device
         The device the sensor is attributed to
+    state_class
+        The state class of the sensor, required for long-term statistics
     device_class
         The device class of the sensor
     json_attributes_topic
@@ -204,5 +206,6 @@ class LinuxEntry(TypedDict):
     payload_off: str
     device: LinuxDeviceEntry
     device_class: str | None
+    state_class: str | None
     json_attributes_topic: str | None
     qos: int

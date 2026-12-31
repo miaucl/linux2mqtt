@@ -95,6 +95,8 @@ class BaseMetric:
             The homeassistant config entry
 
         """
+        # All sensors are numbers, which allows long-term statistics
+        state_class = "measurement" if self.ha_sensor_type == "sensor" else None
         return (
             [
                 LinuxEntry(
@@ -113,6 +115,7 @@ class BaseMetric:
                         "unit_of_measurement": self.unit_of_measurement,
                         "icon": self.icon,
                         "device_class": self.device_class,
+                        "state_class": state_class,
                         "payload_on": "on",
                         "payload_off": "off",
                         "device": device_definition,
@@ -141,6 +144,7 @@ class BaseMetric:
                         "unit_of_measurement": entity["unit_of_measurement"],
                         "icon": entity["icon"],
                         "device_class": entity["device_class"],
+                        "state_class": state_class,
                         "payload_on": "on",
                         "payload_off": "off",
                         "device": device_definition,
@@ -944,7 +948,7 @@ class FanSpeedMetrics(BaseMetric):
 
     icon = "mdi:fan"
     device_class = ""
-    unit_of_measurement = ""
+    unit_of_measurement = "rpm"
     state_field = "current"
 
     _name_template = "Fan Speed ({}/{})"
@@ -984,7 +988,7 @@ class FanSpeedMetrics(BaseMetric):
                     "name": f"{self._name_template.format(device, label)} {f}",
                     "state_field": f,
                     "icon": "mdi:fan",
-                    "unit_of_measurement": None,
+                    "unit_of_measurement": "rpm",
                     "device_class": None,
                 }
             )
